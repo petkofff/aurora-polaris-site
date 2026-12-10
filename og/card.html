@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- The social card (../og.png, 1200×630). Not linked from the site. To regenerate, serve the site
+     folder and run og/render.sh. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Aurora Polaris social card</title>
+<style>
+  @font-face { font-family: Quicksand; font-weight: 500 700; src: url(../fonts/quicksand-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-style: normal; font-weight: 400 700; src: url(../fonts/inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: Inter; font-style: italic; font-weight: 400 700; src: url(../fonts/inter-latin-italic.woff2) format("woff2"); }
+  :root { --paper: #191918; --ink: #EBEAE8; --muted: #9D9C98; --correction: #F0849B; --right: #8DC09B;
+          --margin-line: rgba(240, 132, 155, .35); --line-x: 150px; --text-x: 182px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
+  body { position: relative; color: var(--ink); font: 400 26px/1.5 Inter, sans-serif;
+         background: linear-gradient(var(--margin-line), var(--margin-line)) no-repeat var(--line-x) 0 / 2px 100%, var(--paper); }
+  .logo { position: absolute; left: var(--text-x); top: 62px; height: 46px; }
+  h1 { position: absolute; left: var(--text-x); top: 148px; width: 900px; margin: 0;
+       font: 600 70px/1.1 Quicksand, sans-serif; letter-spacing: -.01em; }
+  .rows { position: absolute; left: var(--text-x); top: 432px; margin: 0; padding: 0; list-style: none; }
+  .rows li { position: relative; height: 46px; display: flex; align-items: baseline; gap: 18px; }
+  .mark { position: absolute; left: calc(var(--line-x) - var(--text-x) - 44px); top: 8px; width: 22px; height: 22px;
+          fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mark.bad { stroke: var(--correction); }
+  .mark.ok { stroke: var(--right); }
+  .wrong { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--correction); text-decoration-thickness: 2px; }
+  .fix { color: var(--correction); font-weight: 600; }
+  .why { color: var(--correction); font-style: italic; }
+  .answer { font-weight: 500; }
+  .when { color: var(--muted); font-size: 20px; }
+  .url { position: absolute; right: 64px; bottom: 50px; color: var(--muted); font-size: 22px; }
+</style>
+</head>
+<body>
+  <img class="logo" src="horizontal-dark.svg" alt="Aurora Polaris">
+  <h1>Your textbook, now with a tutor that remembers you.</h1>
+  <ol class="rows">
+    <li>
+      <svg class="mark bad" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      <s class="wrong" lang="es">tome</s> <strong class="fix" lang="es">tomé</strong> <em class="why">the stress is on the é</em>
+    </li>
+    <li>
+      <svg class="mark ok" viewBox="0 0 16 16"><path d="M2.5 8.5 6.2 12 13.5 4"/></svg>
+      <span class="answer" lang="es">tomé</span> <span class="when">a week later, in the warm-up</span>
+    </li>
+  </ol>
+  <p class="url">aurorapolaris.cc</p>
+</body>
+</html>

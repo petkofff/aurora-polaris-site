@@ -1,0 +1,217 @@
+/* Aurora Polaris: the page is an exercise book, like the tutors' notebook page
+   (aurora-polaris/shared/aurora/page/page.css): one column, a rose margin line, the teacher's marks
+   in the margin. Dark only, with the notebook's dark palette. Colour is scarce: warm neutrals, the
+   logo, one accent (links, buttons, focus) and the teacher's two inks, sage for right and rose for
+   corrections. The logo uses its bright set, for dark backgrounds (assets/logo/GUIDELINES.md).
+   Type follows the logo guide: Quicksand for headings, Inter for text. */
+
+@font-face { font-family: Quicksand; font-style: normal; font-weight: 500 700; font-display: swap;
+  src: url(fonts/quicksand-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Inter; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-latin-italic.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-greek.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: Inter; font-style: italic; font-weight: 400 700; font-display: swap;
+  src: url(fonts/inter-greek-italic.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+
+:root {
+  color-scheme: dark;
+  --ray-base: #2BD4C0; --ray-mid: #8B6CF0; --ray-tip: #FF5C8A; --name: #FFFFFF;
+  --paper: #191918; --ink: #EBEAE8; --muted: #9D9C98; --rule: #2D2C2A;
+  --sheet: #242321; --sheet-line: #3A3835;
+  --accent: #9D85F2; --on-accent: #191918;
+  --correction: #F0849B; --right: #8DC09B; --margin-line: rgba(240, 132, 155, .35);
+
+  --text: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: Quicksand, var(--text);
+  --display-weight: 600;
+  --sans: var(--text);
+  --mono: ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+  --m: 4.5rem;                         /* the margin column, left of the line */
+  --gap: 1.25rem;                      /* from the line to the text */
+  --inset: calc(var(--m) + var(--gap));
+  --pad: 1.5rem;
+  --col: 44rem;                        /* the widest text: the hero headline */
+  --measure: 36rem;                    /* everything else */
+  font-size: 17px;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--paper); scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; color: var(--ink); font: 1rem/1.6 var(--text); }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+code { font: .84em/1 var(--mono); }
+cite { font-style: italic; }
+sub { font-size: .7em; line-height: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.small { font: .78rem/1.55 var(--sans); color: var(--muted); }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: .6rem 1rem; font: 600 .8rem/1 var(--sans);
+        background: var(--accent); color: var(--on-accent); border-radius: 6px; }
+.skip:focus { top: 1rem; }
+
+/* Header: above the sheet, so the margin line starts under it and leaves the logo its clear space. */
+.top { max-width: calc(var(--inset) + var(--col) + var(--pad)); margin: 0 auto;
+       padding: 1.5rem var(--pad) 1.25rem var(--inset);
+       display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: block; line-height: 0; border-radius: 4px; }
+.lockup { display: block; height: 1.75rem; width: auto; }
+.lockup stop:nth-child(1) { stop-color: var(--ray-base); }
+.lockup stop:nth-child(2) { stop-color: var(--ray-mid); }
+.lockup stop:nth-child(3) { stop-color: var(--ray-tip); }
+.lockup .name { fill: var(--name); }
+.top nav { display: flex; gap: .25rem 1.1rem; margin-right: -.4rem; }
+.top nav a { font: 500 .8rem/1 var(--sans); color: var(--ink); text-decoration: none;
+             padding: .9rem .4rem; }
+.top nav a:hover { color: var(--accent); }
+
+/* The sheet: the margin line runs down the page at the edge of the margin column. */
+.sheet { max-width: calc(var(--inset) + var(--col) + var(--pad)); margin: 0 auto;
+         padding: 0 var(--pad) 3rem var(--inset);
+         background: linear-gradient(var(--margin-line), var(--margin-line)) no-repeat var(--m) 0 / 1px 100%; }
+.sheet p, .sheet dl, .sheet ol { max-width: var(--measure); }
+
+/* Hero */
+.hero { padding: 3.25rem 0 4.5rem; }
+.hero h1 { font: var(--display-weight) clamp(2.15rem, 1rem + 5vw, 4rem)/1.08 var(--display);
+           letter-spacing: -.012em; margin: 0 0 1.4rem; text-wrap: balance; }
+.lede { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1.9rem; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.6rem; margin: 0 0 1.1rem; }
+.actions a { font: 600 .85rem/1 var(--sans); }
+.button { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 1.35rem; border-radius: 6px;
+          background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.button:hover { filter: brightness(1.08); }
+
+/* Specimens: rows of the notebook page. The prompt is muted; the learner's answer is full-strength. */
+.specimen { margin: 3.75rem 0 0; }
+.batch + .batch { margin-top: 2.25rem; }
+.batch-title { font-weight: 600; font-size: 1.05rem; line-height: 1.35; margin: 0 0 .3rem; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { position: relative; padding: .45rem 0; }
+.n { position: absolute; left: calc(-1 * var(--inset)); top: .45rem; width: var(--m); padding-right: .75rem;
+     display: flex; justify-content: flex-end; align-items: center; gap: .35rem;
+     font: .78rem/1.6rem var(--sans); color: var(--muted); }
+.mark { width: .9rem; height: .9rem; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.mark.ok { stroke: var(--right); }
+.mark.bad { stroke: var(--correction); }
+.prompt { display: block; color: var(--muted); }
+.wrong { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--correction);
+         text-decoration-thickness: 1.5px; }
+.fix { color: var(--correction); font-weight: 600; margin-left: .5rem; }
+.why { color: var(--correction); margin-left: .45rem; }
+.good { color: var(--right); margin-left: .5rem; }
+.answer { font-weight: 500; }
+
+/* The hero moment: a week later, the same question comes back and gets a ✓. Plays once, when the
+   specimen comes into view (site.js). Without JS, or with reduced motion, it's simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .js #moment .later { opacity: 0; }
+  .js #moment .later .answer { display: inline-block; clip-path: inset(0 100% 0 0); }
+  .js #moment .later .mark path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js #moment.play .later { animation: appear .45s .35s ease-out forwards; }
+  .js #moment.play .later .answer { animation: write .55s 1.05s cubic-bezier(.4, .1, .4, 1) forwards; }
+  .js #moment.play .later .mark path { animation: draw .35s 1.75s ease-out forwards; }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(.35rem); } to { opacity: 1; transform: none; } }
+@keyframes write { to { clip-path: inset(0 -.2em 0 0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Sections start like a new session in the notebook: a rule across the whole sheet. */
+.part { margin: 0 calc(-1 * var(--pad)) 0 calc(-1 * var(--inset)); padding: 3rem var(--pad) 3.25rem var(--inset);
+        border-top: 1px solid var(--rule); }
+.part > h2 { font: var(--display-weight) 1.85rem/1.2 var(--display); letter-spacing: -.008em; margin: 0 0 1.25rem; }
+.part p { margin: 0 0 1rem; text-wrap: pretty; }
+
+/* Numbered steps: a real sequence, so the numbers go in the margin. */
+.steps { list-style: none; margin: 1.5rem 0 1.75rem; padding: 0; counter-reset: step; }
+.steps > li { position: relative; margin: 0 0 1.1rem; counter-increment: step; }
+.steps > li::before { content: counter(step) "."; position: absolute; left: calc(-1 * var(--inset)); width: var(--m);
+                      padding-right: .75rem; text-align: right; font: .78rem/1.6rem var(--sans); color: var(--muted); }
+.steps p { margin: 0 0 .6rem; }
+@media (min-width: 601px) { .steps p code { white-space: nowrap; } }
+
+/* What it remembers */
+.files { display: grid; grid-template-columns: max-content 1fr; align-items: baseline; gap: .45rem 1.5rem;
+         margin: 1.5rem 0 .9rem; }
+.files dt { font: .8rem/1.6 var(--mono); }
+.files dd { margin: 0; }
+.file { margin: 2.25rem 0 2rem; max-width: var(--measure); }
+.file figcaption { font: .78rem/1.5 var(--sans); color: var(--muted); margin-bottom: .45rem; }
+.file pre, .code { margin: 0; padding: .95rem 1.1rem; background: var(--sheet); border-radius: 3px;
+                   font: .78rem/1.7 var(--mono); overflow-x: auto; tab-size: 4; }
+.file code, .code code { font: inherit; }
+
+/* Tutors */
+.tutor { margin: 2.5rem 0 0; }
+.tutor h3 { font: var(--display-weight) 1.3rem/1.3 var(--display); margin: 0 0 .2rem; }
+.tutor .book { color: var(--muted); margin-bottom: .6rem; }
+.tutor .book cite { color: var(--ink); }
+.tutor .rows { margin: .4rem 0 .8rem; }
+.more { margin-top: 3rem; }
+
+/* Get started: radio buttons choose the tutor; :has() shows its lines. Works without JS. */
+.pick { border: 0; margin: 0 0 1.75rem; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .35rem; }
+.pick legend { float: left; font: .78rem/2.75rem var(--sans); color: var(--muted); padding: 0; margin-right: .6rem; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick label { font: 500 .85rem/1 var(--sans); padding: .95rem .55rem .7rem; cursor: pointer; color: var(--muted);
+              border-bottom: 2px solid transparent; }
+.pick label:hover { color: var(--ink); }
+.pick input:checked + label { color: var(--ink); border-bottom-color: var(--accent); }
+.pick input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+#start .for-de, #start .for-dsp, #start .for-algo { display: none; }
+#start:has(#pick-de:checked) .for-de,
+#start:has(#pick-dsp:checked) .for-dsp,
+#start:has(#pick-algo:checked) .for-algo { display: revert; }
+#start:has(#pick-de:checked, #pick-dsp:checked, #pick-algo:checked) .for-es { display: none; }
+
+.codeblock { position: relative; max-width: var(--measure); margin: .2rem 0 .8rem; }
+.codeblock .code { padding-right: 5.5rem; }
+.copy { position: absolute; top: .45rem; right: .45rem; min-height: 2.1rem; padding: 0 .75rem;
+        font: 500 .72rem/1 var(--sans); color: var(--muted); background: var(--paper);
+        border: 1px solid var(--sheet-line); border-radius: 4px; cursor: pointer; }
+.copy:hover { color: var(--ink); }
+
+/* Questions */
+.qa dt { font-weight: 600; margin: 1.5rem 0 .2rem; }
+.qa dt:first-child { margin-top: 0; }
+.qa dd { margin: 0; }
+
+/* Footer */
+.foot { max-width: calc(var(--inset) + var(--col) + var(--pad)); margin: 0 auto;
+        padding: 2rem var(--pad) 3rem var(--inset); border-top: 1px solid var(--rule); }
+.foot p { font: .78rem/1.6 var(--sans); color: var(--muted); margin: 0 0 .35rem; max-width: var(--measure); }
+
+@media (max-width: 600px) {
+  :root { --m: 2.4rem; --gap: .75rem; --pad: 1rem; font-size: 16px; }
+  .top { padding-left: var(--pad); }
+  .top nav { gap: 0 .5rem; }
+  .lockup { height: 1.45rem; }
+  .n, .steps > li::before { padding-right: .45rem; }
+  .n { gap: .2rem; }
+  .files { grid-template-columns: 1fr; gap: 0; }
+  .files dd { margin-bottom: .7rem; }
+  .lede { font-size: 1.12rem; }
+  .part > h2 { font-size: 1.55rem; }
+  .pick legend { float: none; display: block; line-height: 1.5; }
+  .pick label { padding-left: .45rem; padding-right: .45rem; }
+  .pick label:first-of-type { margin-left: -.45rem; }
+  .codeblock { display: flex; flex-direction: column; }
+  .codeblock .code { padding-right: 1.1rem; }
+  .copy { position: static; order: -1; align-self: flex-end; margin-bottom: .35rem; }
+}
+@media (max-width: 420px) {
+  .top nav .wide { display: none; }
+}

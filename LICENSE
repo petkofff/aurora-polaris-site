@@ -1,0 +1,17 @@
+Copyright (C) 2026 petkofff. All rights reserved.
+
+This repository holds the website aurorapolaris.cc. Its code, text and images are not licensed
+for reuse, except for the parts below, which keep their own licences:
+
+- fonts/: Quicksand and Inter, under the SIL Open Font License 1.1 (fonts/OFL-quicksand.txt,
+  fonts/OFL-inter.txt).
+- The Aurora Polaris logo and icons (the lockup in index.html, og/horizontal-dark.svg, favicon.*,
+  apple-touch-icon.png, icon-*.png, maskable-512.png, site.webmanifest): copied from the
+  Aurora Polaris repository, https://github.com/petkofff/aurora-polaris, and available there
+  under its licence.
+- Parts of style.css (the colours, the margin line, the marks and corrections) come from the
+  notebook page of Aurora Polaris (shared/aurora/page/page.css), which is available in that
+  repository under its licence.
+
+Aurora Polaris itself, the software the site describes, is free software under the GNU General
+Public License, version 2 only. See its repository.
